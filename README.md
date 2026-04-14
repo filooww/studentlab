@@ -1,88 +1,88 @@
-## 📋 Зміст
+## 📋 Table of Contents
 
-- [Про проєкт](#про-проєкт)
-- [Функціонал](#функціонал)
-- [Технологічний стек](#технологічний-стек)
-- [Структура проєкту](#структура-проєкту)
-- [Встановлення та запуск](#встановлення-та-запуск)
-- [База даних](#база-даних)
-- [Безпека](#безпека)
-- [Автор](#автор)
-
----
-
-## Про проєкт
-
-**PHP Academy** — це навчальний веб-проєкт, розроблений для демонстрації повного циклу розробки сайту: від вёрстки інтерфейсу до серверної обробки форм та роботи з базою даних.
-
-Сайт виконує роль платформи онлайн-курсів PHP і дозволяє:
-- переглядати інформацію про курс, програму та переваги навчання;
-- залишати заявку на навчання через форму;
-- зберігати заявки у базі даних MySQL;
-- переглядати список поданих заявок у таблиці на сайті.
+- [About the Project](#about-the-project)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Installation & Setup](#installation--setup)
+- [Database](#database)
+- [Security](#security)
+- [Author](#author)
 
 ---
 
-## Функціонал
+## About the Project
 
-| Функція | Опис |
+**PHP Academy** is an educational web project built to demonstrate a full development cycle — from UI layout to server-side form handling and database integration.
+
+The site acts as a PHP online course platform and allows users to:
+- browse information about the course, curriculum, and benefits;
+- submit an enrollment application via a form;
+- store applications in a MySQL database;
+- view submitted applications in a table on the site.
+
+---
+
+## Features
+
+| Feature | Description |
 |---|---|
-| 🏠 Головна сторінка | Інформація про курс, статистика, кнопки дії |
-| 📋 Програма курсу | Опис трьох навчальних модулів |
-| ✅ Переваги | Шість ключових переваг навчання |
-| 📝 Форма запису | Введення імʼя, email, напряму та коментаря |
-| 🗄️ Збереження в MySQL | Заявки записуються у таблицю `requests` |
-| 📊 Таблиця заявок | Відображення останніх 10 записів |
-| 🌗 Темна / світла тема | Перемикач теми з підтримкою `prefers-color-scheme` |
-| 📱 Адаптивність | Коректне відображення на мобільних, планшетах, ПК |
+| 🏠 Home Page | Course overview, stats, and call-to-action buttons |
+| 📋 Curriculum | Three learning modules described |
+| ✅ Benefits | Six key advantages of the course |
+| 📝 Enrollment Form | Fields for name, email, track, and comment |
+| 🗄️ MySQL Storage | Submissions saved to the `requests` table |
+| 📊 Applications Table | Displays the latest 10 submissions |
+| 🌗 Dark / Light Theme | Theme toggle with `prefers-color-scheme` support |
+| 📱 Responsive Design | Works correctly on mobile, tablet, and desktop |
 
 ---
 
-## Технологічний стек
+## Tech Stack
 
 **Frontend**
-- HTML5 — семантична розмітка
-- CSS3 — власні змінні, Flexbox, Grid, `clamp()`, media queries
-- JavaScript — перемикання теми, мобільне меню
+- HTML5 — semantic markup
+- CSS3 — custom properties, Flexbox, Grid, `clamp()`, media queries
+- JavaScript — theme toggle, mobile menu
 
 **Backend**
-- PHP 8 — обробка POST-форми, валідація даних
+- PHP 8 — POST form handling and server-side validation
 
-**База даних**
-- MySQL — збереження заявок
-- PDO — безпечне підключення та prepared statements
+**Database**
+- MySQL — application storage
+- PDO — secure connection and prepared statements
 
-**Деплой**
-- Хостинг із підтримкою PHP + MySQL
-- Домен `xo.je`
+**Deploy**
+- Hosting with PHP + MySQL support
+- Domain: `xo.je`
 
 ---
 
-## Структура проєкту
+## Project Structure
 
 ```
 php-academy/
-├── index.php       # Головний файл — вся логіка та верстка
-├── style.css       # Стилі
-├── main.js         # Анімації          
-└── README.md       # Документація проєкту
+├── index.php       # Main file — all logic and markup
+├── style.css       # Styles
+├── main.js         # Animations
+└── README.md       # Project documentation
 ```
 
 ---
 
-## Встановлення та запуск
+## Installation & Setup
 
-### Локально через XAMPP / OpenServer
+### Local via XAMPP / OpenServer
 
-1. **Клонуй репозиторій** у папку сервера:
+1. **Clone the repository** into the server folder:
    ```bash
    git clone https://github.com/filooww/studentlab.git
    ```
-   Помісти папку у `htdocs` (XAMPP) або `domains` (OpenServer).
+   Place the folder inside `htdocs` (XAMPP) or `domains` (OpenServer).
 
-2. **Запусти сервер** — Apache + MySQL мають бути активні.
+2. **Start the server** — Apache and MySQL must be running.
 
-3. **Створи базу даних.** Відкрий phpMyAdmin і виконай SQL:
+3. **Create the database.** Open phpMyAdmin and run the SQL:
    ```sql
    CREATE DATABASE IF NOT EXISTS studenthub
      CHARACTER SET utf8mb4
@@ -100,49 +100,49 @@ php-academy/
    );
    ```
 
-4. **Налаштуй підключення** у верхній частині `index.php`:
+4. **Configure the connection** at the top of `index.php`:
    ```php
    $host = 'localhost';
    $db   = 'studenthub';
    $user = 'root';
-   $pass = '';        // твій пароль MySQL, якщо є
+   $pass = '';        // your MySQL password if set
    ```
 
-5. Відкрий у браузері:
+5. Open in the browser:
    ```
    http://localhost/php-academy/
    ```
 
 ---
 
-## База даних
+## Database
 
-### Таблиця `requests`
+### Table `requests`
 
-| Поле | Тип | Опис |
+| Field | Type | Description |
 |---|---|---|
-| `id` | INT AUTO_INCREMENT | Унікальний ідентифікатор |
-| `name` | VARCHAR(100) | Імʼя студента |
-| `email` | VARCHAR(150) | Email студента |
-| `topic` | VARCHAR(150) | Обраний напрям навчання |
-| `message` | TEXT | Коментар до заявки |
-| `created_at` | TIMESTAMP | Дата і час подачі заявки |
+| `id` | INT AUTO_INCREMENT | Unique identifier |
+| `name` | VARCHAR(100) | Student name |
+| `email` | VARCHAR(150) | Student email |
+| `topic` | VARCHAR(150) | Selected learning track |
+| `message` | TEXT | Application comment |
+| `created_at` | TIMESTAMP | Date and time of submission |
 
 ---
 
-## Безпека
+## Security
 
-- **Серверна валідація** — перевірка порожніх полів та формату email через `filter_var()`
-- **PDO Prepared Statements** — захист від SQL-ін'єкцій
-- **htmlspecialchars()** — екранування даних при виведенні (захист від XSS)
-- **trim()** — очищення пробілів з введених даних
+- **Server-side validation** — empty field checks and email format validation via `filter_var()`
+- **PDO Prepared Statements** — protection against SQL injection
+- **htmlspecialchars()** — output escaping to prevent XSS
+- **trim()** — whitespace removal from user input
 
 ---
 
-## Автор
+## Author
 
-**Павленко Іван**  
-Група: КМП-22-2/9  
-Дисципліна: Веб-програмування  
-Викладач: Олег Гетьман  
-Рік: 2026
+**Ivan Pavlenko**  
+Group: KMP-22-2/9  
+Discipline: Web Programming  
+Instructor: Oleg Hetman  
+Year: 2026
